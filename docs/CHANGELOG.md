@@ -6,6 +6,8 @@ A dated archive identifies an exact source snapshot; `main` may contain later wo
 
 ## Unreleased
 
+- Clarify the perception and action objectives. Show how predictive entropy
+  and expected free energy rank the same cue and bet differently.
 - Reject Boolean observation indices in the discrete generative model.
 - Enforce absolute tolerances for likelihood column sums and precision matrix symmetry.
 - Reorganize the GitHub README around the paper/video, a runnable example,

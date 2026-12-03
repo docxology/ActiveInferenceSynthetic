@@ -35,7 +35,11 @@ from .demos import (
     TRAJECTORY_START,
     TRAJECTORY_STEPS,
 )
-from .expected_free_energy import epistemic_value, expected_free_energy
+from .expected_free_energy import (
+    epistemic_value,
+    expected_free_energy,
+    predicted_outcomes,
+)
 from .generative_model import evidence, joint, posterior
 from .synthetic_agent import synthetic_agent_demo
 from .hierarchical_model import hierarchical_demo
@@ -93,6 +97,10 @@ def compute_claims() -> dict[str, float]:
     native_cov = covariance_from_precision(NATIVE_BLANKET_PRECISION)
     history = two_step_history_efe(ACTIONS[0], ACTIONS[1], BELIEF, PLANNING_PREFERENCES)
     decision = value_of_information(VOI_CHANNEL, VOI_PRIOR, VOI_UTILITIES, cost=VOI_COST)
+    cue_entropy, bet_entropy = (
+        math.fsum(-p * math.log(p) for p in predicted_outcomes(action, BELIEF) if p > 0)
+        for action in (cue, bet)
+    )
     return {
         "voi_accuracy": float(VOI_CHANNEL[0, 0]),
         "voi_cost": VOI_COST,
@@ -134,6 +142,8 @@ def compute_claims() -> dict[str, float]:
         "efe_flat_bet": float(expected_free_energy(bet, BELIEF, FLAT_PREFERENCES)),
         "efe_sharp_cue": float(expected_free_energy(cue, BELIEF, SHARP_PREFERENCES)),
         "efe_sharp_bet": float(expected_free_energy(bet, BELIEF, SHARP_PREFERENCES)),
+        "efe_cue_predictive_entropy": cue_entropy,
+        "efe_bet_predictive_entropy": bet_entropy,
         "planning_horizon": float(PLANNING_HORIZON),
         "planning_efe_look_then_leap": float(plan.efe[look_then_leap]),
         "planning_efe_exploit_first": float(plan.efe[exploit_first]),
@@ -185,6 +195,8 @@ def generate_variables(project_root: Path | None = None) -> dict[str, str]:
         "EFE_FLAT_BET": _approx(claims["efe_flat_bet"]),
         "EFE_SHARP_CUE": _approx(claims["efe_sharp_cue"]),
         "EFE_SHARP_BET": _approx(claims["efe_sharp_bet"]),
+        "EFE_CUE_PREDICTIVE_ENTROPY": _approx(claims["efe_cue_predictive_entropy"]),
+        "EFE_BET_PREDICTIVE_ENTROPY": _approx(claims["efe_bet_predictive_entropy"]),
         "PLANNING_HORIZON": str(int(claims["planning_horizon"])),
         "PLANNING_EFE_LOOK_THEN_LEAP": _approx(claims["planning_efe_look_then_leap"]),
         "PLANNING_EFE_EXPLOIT_FIRST": _approx(claims["planning_efe_exploit_first"]),

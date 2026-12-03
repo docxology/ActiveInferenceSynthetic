@@ -94,7 +94,7 @@ def build_figure() -> plt.Figure:
     ax_r.set_xlabel("inference step $t$")
     ax_r.set_ylabel("free energy (nats)")
     ax_r.set_title(
-        "(b) free energy falls to the surprise it bounds",
+        "(b) free energy approaches surprise",
         fontsize=11,
         fontweight="bold",
         color=palette.INK,
