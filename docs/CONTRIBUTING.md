@@ -36,8 +36,8 @@ and preserve unrelated dirty files and evidence.
 - Generic mathematical results belong upstream in `fep_formal`. Paper-specific
   adapters must state their carrier and retain complete axiom checks.
 - Update documentation alongside behavior. New maintained folders need both
-  `README.md` and `AGENTS.md`; the publication verifier checks their presence
-  and local link paths.
+  `README.md` and `AGENTS.md`. The publication verifier checks `AGENTS.md`,
+  reader guide coverage, and local link paths across the maintained tree.
 
 GitHub displays `.github/README.md` before the root README. Keep their reader
 content identical, prefixing local link/image paths with `../` in the `.github`
