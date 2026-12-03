@@ -1,7 +1,6 @@
 # Active Inference -- A Synthetic Overview
-# Project metadata consumed by the rendering + publishing infrastructure.
-# Loaded by `infrastructure/rendering/_pdf_combined_renderer.py` (manuscript
-# metadata) and `infrastructure.publishing.extract_publication_metadata`.
+# Manuscript metadata and render options for the pinned Template.
+# See AGENTS.md for the PDF and publication metadata readers.
 
 paper:
   title: "Active Inference -- A Synthetic Overview"
