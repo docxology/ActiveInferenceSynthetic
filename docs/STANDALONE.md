@@ -1,8 +1,8 @@
 # Standalone paper and execution boundaries
 
 Synthetic owns its paper, numerical examples, figures, tests, and publication
-metadata. Linking it into the research template as
-`projects/working/ActiveInferenceSynthetic` is an optional publication arrangement.
+metadata. Publication rendering uses a physical Git checkout at
+`projects/working/ActiveInferenceSynthetic` inside the pinned Template.
 The [positioning guide](positioning.md) defines its relationship to `fep_formal`.
 
 ## Independent Python workflow
@@ -40,12 +40,8 @@ space. The mathematical library is external; the paper is independently authored
 `scripts/00_preflight.py`, PDF/HTML rendering and validation, pipeline discovery,
 and final output copying use the research template. Stage 03 calls the project's
 variable script before rendering. Stage 04 validates the rendered outputs.
-From the template root:
-
-```bash
-uv run python scripts/pipeline/stage_03_render.py \
-  --project working/ActiveInferenceSynthetic
-```
+Follow [the rendering guide](rendering_pipeline.md) to prepare the working
+checkout and run both stages from the Template root.
 
 Publish the paper through its own repository. Reused results retain upstream
 attribution and revision; generic theorem changes belong upstream. Generated
