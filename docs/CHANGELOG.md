@@ -25,6 +25,8 @@ A dated archive identifies an exact source snapshot; `main` may contain later wo
 - Use a physical working checkout inside Template for manuscript rendering.
 - Document project-owned manuscript hydration and the Template's render and
   validation stages.
+- Correct the pinned Template source references in the manuscript contract and
+  route the quick start and standalone instructions through the rendering guide.
 - Align live formal documentation and citations with the Lean 4.35.0 dependency.
 - Keep GitHub's preferred `.github/README.md` synchronized with the root reader
   guide, with a real drift-rejection test and publication check.

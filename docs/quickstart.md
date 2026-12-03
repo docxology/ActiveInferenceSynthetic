@@ -78,12 +78,6 @@ See [STANDALONE.md](STANDALONE.md) for execution boundaries,
 [CONTRIBUTING.md](CONTRIBUTING.md) for changes and checks, and
 [troubleshooting](troubleshooting.md) for failures.
 
-Paper rendering runs from a linked `docxology/template` checkout:
-
-```bash
-uv run python scripts/pipeline/stage_03_render.py \
-  --project working/ActiveInferenceSynthetic
-```
-
-Follow the full [rendering guide](rendering_pipeline.md) for prerequisites,
-hydration, validation and visual inspection.
+Follow [the rendering guide](rendering_pipeline.md) to prepare a physical Git
+checkout at `projects/working/ActiveInferenceSynthetic` inside the pinned
+Template, then render, validate, and inspect the PDF and HTML.
