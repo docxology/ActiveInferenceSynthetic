@@ -17,10 +17,9 @@ figures:
 - id: fig:belief
   file: output/figures/belief_update.png
   section: generative-model
-  caption: Perception as free-energy minimization — gradient descent on variational free energy drives beliefs to
-    the Bayesian posterior.
-  alt_text: 'Two-panel figure: a belief bar chart sharpening toward the posterior over descent steps (left) and
-    variational free energy falling monotonically to the surprise it bounds (right).'
+  caption: Perception as free-energy minimization. Gradient descent moves the belief toward the direct Bayes posterior.
+  alt_text: The uniform and intermediate beliefs appear beside the direct Bayes posterior (left). The displayed run's
+    variational free energy decreases toward the surprise shown by the dashed line (right).
   builder: src/figures/belief.py
   script: scripts/generate_belief_update_figure.py
 - id: fig:trajectories

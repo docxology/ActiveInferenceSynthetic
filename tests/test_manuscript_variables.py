@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import re
 import subprocess
 import sys
@@ -11,7 +12,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from src.demos import NATIVE_BLANKET_PRECISION, TRAJECTORY_DT
+from src.demos import BET, NATIVE_BLANKET_PRECISION, TRAJECTORY_DT
 from src.manuscript_variables import (
     compute_claims,
     generate_variables,
@@ -87,6 +88,18 @@ def test_hydrated_values_match_live_rounding() -> None:
     assert variables["POSTERIOR_X0"] == f"{claims['posterior_x0']:.2f}"
     assert variables["NESS_OMEGA"] == f"{claims['ness_omega']:.1f}"
     assert variables["PAPER_VERSION"]
+
+
+def test_cue_and_bet_rank_differently_by_predictive_entropy_and_efe() -> None:
+    claims = compute_claims()
+    reward_probability = float(BET[0, 0])
+    bet_entropy = -(reward_probability * math.log(reward_probability)) - (
+        (1 - reward_probability) * math.log1p(-reward_probability)
+    )
+    assert claims["efe_cue_predictive_entropy"] == pytest.approx(math.log(2))
+    assert claims["efe_bet_predictive_entropy"] == pytest.approx(bet_entropy)
+    assert claims["efe_bet_predictive_entropy"] < claims["efe_cue_predictive_entropy"]
+    assert claims["efe_flat_cue"] < claims["efe_flat_bet"]
 
 
 def test_claim_ledger_matches_live_claims() -> None:
