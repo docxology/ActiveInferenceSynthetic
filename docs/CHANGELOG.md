@@ -16,8 +16,10 @@ A dated archive identifies an exact source snapshot; `main` may contain later wo
   verification. Document the package minimum, checkout default and
   where to find hosted runs.
 - Include package construction and an isolated installed-wheel smoke check.
-- Consolidate reader and developer guides under `docs/`. Build the paper from
-  `docs/manuscript/` with the pinned Template renderer.
+- Consolidate reader and developer guides under `docs/`. Keep `AGENTS.md`
+  with each maintained folder and index centralized guides under
+  `docs/developer/`. Build the paper from `docs/manuscript/` with the pinned
+  Template renderer.
 - Use a physical working checkout inside Template for manuscript rendering.
 - Document project-owned manuscript hydration and the Template's render and
   validation stages.

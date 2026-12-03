@@ -119,7 +119,8 @@ Missing native tools produce explicit test skips, not evidence of verified proof
 | [media/](docs/developer/media.md) | Lecture companions and frozen authoring sources |
 | [.github/](docs/developer/github_workflows.md) | Automated Python checks and their scope |
 
-Every maintained folder has a README and AGENTS guide.
+Each maintained folder has an `AGENTS.md` and a reader guide. Look for a local
+`README.md` or use the [developer guide index](docs/developer/README.md).
 [AGENTS.md](AGENTS.md) defines contributor-agent boundaries;
 [ISA.md](docs/ISA.md) and [TODO.md](docs/TODO.md) record purpose and implemented scope.
 

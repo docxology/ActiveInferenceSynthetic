@@ -66,7 +66,8 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 ```
 
 The publication verifier checks asset sizes and hashes, local Markdown links,
-and paired README/AGENTS guides in every maintained folder. Numbered manuscript
+and each maintained folder's `AGENTS.md` and reader guide. A reader guide can
+be a local `README.md` or a file in `docs/developer/`. Numbered manuscript
 figure paths deliberately resolve in the hydrated rendering tree; they must
 match a declared renderer. External URLs and renderer-specific anchors require
 their own checks. Formal verification requires the pinned Lean prerequisites.
