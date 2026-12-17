@@ -41,7 +41,7 @@ uv run python scripts/verify_publication.py
 
 The full suite includes real Lean builds and false-proposition controls when
 Lake is present. Report missing-tool skips explicitly; they do not verify proofs.
-Formal setup: [formal/README.md](docs/developer/formal.md).
+Formal setup is in the [formal developer guide](docs/developer/formal.md).
 Use real files, numerical references, and subprocesses; mocking frameworks are prohibited.
 The locked dev extra supplies lint/type tools and YAML stubs:
 `uv run ruff check src scripts tests` and `uv run mypy src`.

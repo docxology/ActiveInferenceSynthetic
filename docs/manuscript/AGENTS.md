@@ -4,7 +4,7 @@
 
 | File | Role |
 | --- | --- |
-| `00_`–`99_*.md` | Authored sections; the numeric prefix is the render order |
+| `00_`–`99_*.md` | Authored sections; render order is by full filename |
 | `config.yaml` | Title, subtitle, version, date, authors, keywords, render formats, test gates |
 | `figure_registry.yaml` | Per-figure `id`, `file`, `section`, `caption`, `alt_text`, `builder`, `script` |
 | `references.bib` | BibTeX citation records cited as `[@key]` |
