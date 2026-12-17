@@ -14,6 +14,7 @@ section-to-method map with upstream documentation entry points.
 | [Maintenance backlog](TODO.md) | Open and completed maintenance work |
 | [Quick start](quickstart.md) | Install, test, generate figures, render |
 | [Architecture](architecture.md) | Python, figure, script, and Lean boundaries |
+| [Interface index](api/README.md) | Python exports, script inputs, and separate tooling contracts |
 | [Testing](testing_philosophy.md) | Real-computation tests and coverage |
 | [Rendering](rendering_pipeline.md) | Figure and manuscript pipeline |
 | [Outputs](output_conventions.md) | Disposable artifact layout |
