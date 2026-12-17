@@ -23,7 +23,8 @@ Ordered source for **Active Inference — A Synthetic Overview**.
 | `12_resources.md` | Institute repository and learning pathways |
 | `99_references.md` | bibliography section |
 
-Sections render in filename order; the numeric prefix *is* the order.
+Sections render in filename order. Where sections share a numeric prefix,
+the rest of the filename sets their relative order.
 
 ## Paper scope
 
@@ -53,4 +54,19 @@ Numeric claims are `{{TOKEN}}` values computed by
 uv run python scripts/z_generate_manuscript_variables.py   # from the project root
 ```
 
-Full contract: [AGENTS.md](AGENTS.md).
+Full contract is in [AGENTS.md](AGENTS.md).
+
+## Prepare figures and render
+
+The numbered Markdown sections link to generated PNGs in
+`output/figures/`. Those paths are empty in a fresh source checkout.
+Run the [figure producer](../../scripts/generate_all_figures.py) in the
+prepared project checkout. It generates the PNGs listed in the
+[figure registry](figure_registry.yaml), exports the JSON registry, and
+runs the manuscript variable and hydration script. The authored figure
+paths become `../figures/` in the hydrated manuscript.
+
+Follow the [complete rendering recipe](../rendering_pipeline.md) for
+the exact Template pin, the physical working checkout, and the Stage 03
+and Stage 04 commands. Review the PDF, HTML, and source-bound provenance
+from that run before recording a rendering result.
