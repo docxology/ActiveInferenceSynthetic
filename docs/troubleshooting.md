@@ -4,7 +4,7 @@
 
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and use Python
 3.11 or newer. Run `uv sync --locked --extra dev` from the repository root.
-For GitVault work, verify the mounted volume and resolved interpreter prefixes
+For source work, verify the workspace storage and resolved interpreter prefixes
 as described in [AGENTS.md](../AGENTS.md); an external virtualenv can still point
 to an internal interpreter.
 

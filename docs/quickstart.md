@@ -22,7 +22,7 @@ Omit `--extra dev` if you only need the numerical package. Include it for the
 test, lint and type tools. A plain source ZIP has no Git index; use a checkout
 for `scripts/verify_publication.py`, which checks the tracked inventory.
 
-For GitVault sessions, use the canonical mounted checkout and the runtime/cache
+For source work, use an isolated checkout and the runtime/cache
 bindings in [the agent guide](../AGENTS.md). Keep existing checkouts and environments
 intact when creating a separate verification environment.
 
