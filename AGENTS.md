@@ -48,8 +48,8 @@ The locked dev extra supplies lint/type tools and YAML stubs:
 Ruff is pinned to the original template's 0.15.21 toolchain; advancing the
 linter is an explicit maintenance change rather than a silent default-rule change.
 
-On GitVault, bind the Python environment, interpreter, temporary directory, uv
-cache, and matplotlib cache to the mounted SSD. Verify resolved `sys.prefix`
+For source work, bind the Python environment, interpreter, temporary directory, uv
+cache, and matplotlib cache to approved workspace storage. Verify resolved `sys.prefix`
 and `sys.base_prefix` before Python source work; retain the existing environment
 and dirty files when creating an isolated verification environment.
 

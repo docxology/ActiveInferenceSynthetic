@@ -20,7 +20,7 @@ uv run pytest tests/ --cov=src --cov-fail-under=90
 
 Prepare [the pinned Lean environment](developer/formal.md) to run native proof
 checks. Missing Lake skips those checks; report the skips explicitly.
-For GitVault work, follow the runtime/cache/storage bindings in the root agent guide
+For source work, follow the runtime/cache/storage bindings in the root agent guide
 and preserve unrelated dirty files and evidence.
 
 ## Make a focused change
