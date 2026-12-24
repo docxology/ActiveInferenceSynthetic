@@ -26,7 +26,9 @@ state, action, outcome and coordinate axes.
 
 - [Multi-step planning](../../src/policy_planning.py) exposes
   `enumerate_policies`, `evaluate_policy` and `select_multistep_policy`
-  with `PolicyEvaluation` and `MultiStepSelection`. The
+  with `PolicyEvaluation` and `MultiStepSelection`. Exhaustive enumeration is
+  bounded by a default branch-evaluation cap that raises `ValueError` before
+  large allocations; pass a larger cap or `None` to opt out. The
   [history bridge](../../src/planning_bridge.py) exposes `HistoryEFE`
   and `two_step_history_efe`.
 - [Closed-loop examples](../../src/synthetic_agent.py) and the

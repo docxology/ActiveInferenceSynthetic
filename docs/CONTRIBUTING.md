@@ -7,7 +7,7 @@ assumptions, source function and independent analytical or negative control.
 ## Set up
 
 The package supports Python 3.11 or newer, as declared in
-[`pyproject.toml`](../pyproject.toml). The checkout selects Python 3.15 through
+[`pyproject.toml`](../pyproject.toml). The checkout selects Python 3.15.2 through
 [`.python-version`](../.python-version). Use uv from a Git checkout.
 
 ```bash
@@ -59,7 +59,7 @@ see [lecture instructions](lecture.md). A prior PDF/video hash is evidence
 for its frozen bytes, not for newly edited source.
 
 The [Python workflow](developer/github_workflows.md) configures jobs for
-Python 3.14 and 3.15. Each job covers lint, types, asset and documentation
+Python 3.11, 3.14 and 3.15.2. Each job covers lint, types, asset and documentation
 consistency, tests and package construction.
 It does not install the separate Lean toolchain or render the manuscript/video.
 

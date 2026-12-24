@@ -50,6 +50,11 @@ $\mathbb{E}[\text{posterior}]$ back to the prior and erase the value of
 looking before leaping. Branch enumeration is exact — every branch of
 $O^T$ outcomes is summed, no sampling, no RNG.
 
+Exhaustive enumeration grows as ``(n_actions * n_outcomes) ** horizon``.
+:func:`select_multistep_policy` and :func:`enumerate_policies` default to a
+guarded cap and raise ``ValueError`` before allocating the policy list when
+that estimate is exceeded; pass an explicit larger cap (or ``None``) to opt out.
+
 Everything is analytic and deterministic.
 """
 
@@ -70,6 +75,13 @@ __all__ = [
     "evaluate_policy",
     "select_multistep_policy",
 ]
+
+#: Default cap on the number of policies materialized by
+#: :func:`enumerate_policies`.
+DEFAULT_MAX_POLICIES = 100_000
+
+#: Default cap on the estimated branch work of :func:`select_multistep_policy`.
+DEFAULT_MAX_BRANCH_EVALUATIONS = 100_000
 
 
 @dataclass(frozen=True)
@@ -97,12 +109,29 @@ class MultiStepSelection:
     epistemic: NDArray[np.float64]
 
 
-def enumerate_policies(n_actions: int, horizon: int) -> list[tuple[int, ...]]:
-    """All action sequences of length ``horizon`` over ``n_actions`` actions."""
+def enumerate_policies(
+    n_actions: int,
+    horizon: int,
+    *,
+    max_policies: int | None = DEFAULT_MAX_POLICIES,
+) -> list[tuple[int, ...]]:
+    """All action sequences of length ``horizon`` over ``n_actions`` actions.
+
+    ``n_actions ** horizon`` sequences are materialized at once. A
+    ``ValueError`` is raised when that count exceeds ``max_policies``; pass
+    ``max_policies=None`` to disable the guard.
+    """
     if n_actions < 1:
         raise ValueError("n_actions must be >= 1")
     if horizon < 1:
         raise ValueError("horizon must be >= 1")
+    count = n_actions**horizon
+    if max_policies is not None and count > max_policies:
+        raise ValueError(
+            f"enumerate_policies would materialize {count} policies "
+            f"(n_actions={n_actions}, horizon={horizon}), exceeding the "
+            f"{max_policies} cap; lower horizon or pass a larger max_policies."
+        )
     return list(product(range(n_actions), repeat=horizon))
 
 
@@ -200,14 +229,33 @@ def select_multistep_policy(
     belief: NDArray[np.float64],
     preferences: NDArray[np.float64],
     horizon: int,
+    *,
+    max_branch_evaluations: int | None = DEFAULT_MAX_BRANCH_EVALUATIONS,
 ) -> MultiStepSelection:
     """Choose the EFE-minimizing action sequence of the given horizon.
 
     Evaluates every policy in :func:`enumerate_policies` and returns the full
     decomposition; ``choice`` indexes ``policies`` and is ``argmin(efe)``.
+
+    Exhaustive search evaluates ``(n_actions * n_outcomes) ** horizon``
+    policy-outcome branches. A ``ValueError`` is raised before allocating the
+    policy list when that estimate exceeds ``max_branch_evaluations``; pass
+    ``None`` to disable the guard.
     """
     models = _prepare_models(outcome_models)
-    policies = enumerate_policies(len(models), horizon)
+    n_actions = len(models)
+    n_outcomes = models[0].shape[0]
+    if max_branch_evaluations is not None and horizon >= 1:
+        branch_evaluations = (n_actions * n_outcomes) ** horizon
+        if branch_evaluations > max_branch_evaluations:
+            raise ValueError(
+                f"select_multistep_policy would evaluate {branch_evaluations} "
+                f"policy-outcome branches (n_actions={n_actions}, "
+                f"n_outcomes={n_outcomes}, horizon={horizon}), exceeding the "
+                f"{max_branch_evaluations} cap; lower horizon or pass a larger "
+                "max_branch_evaluations."
+            )
+    policies = enumerate_policies(n_actions, horizon, max_policies=None)
     evaluations = [evaluate_policy(models, belief, preferences, p) for p in policies]
     efe = np.array([e.efe for e in evaluations], dtype=np.float64)
     pragmatic = np.array([e.pragmatic for e in evaluations], dtype=np.float64)

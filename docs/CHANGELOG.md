@@ -14,9 +14,11 @@ A dated archive identifies an exact source snapshot; `main` may contain later wo
   scientific questions, execution boundaries, repository navigation and citation.
 - Add the existing CC-BY-4.0 license text and explicit package license metadata.
 - Add contributor guidance, prerequisite/failure instructions and release history.
-- Configure Python checks for 3.14 and 3.15, with separate native Lean
+- Configure Python checks for 3.11, 3.14 and 3.15.2, with separate native Lean
   verification. Document the package minimum, checkout default and
   where to find hosted runs.
+- Pin the checkout and latest CI interpreter to CPython 3.15.2 and add a runtime
+  metadata test that compares the Python floor, CI matrix, action pins and guides.
 - Include package construction and an isolated installed-wheel smoke check.
 - Consolidate reader and developer guides under `docs/`. Keep `AGENTS.md`
   with each maintained folder and index centralized guides under
@@ -31,6 +33,10 @@ A dated archive identifies an exact source snapshot; `main` may contain later wo
 - Keep GitHub's preferred `.github/README.md` synchronized with the root reader
   guide, with a real drift-rejection test and publication check.
 - Update the pinned setup-uv action and uv runtime used by Python checks.
+- Bound multi-step policy enumeration with a configurable branch-evaluation
+  cap that raises `ValueError` before large allocations.
+- Correct the script and workflow guides to the project-owned manuscript
+  hydrator and the pinned setup-uv version.
 
 ## Public distribution 0.6.1 — 2026-10-15
 
