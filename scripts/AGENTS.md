@@ -39,7 +39,7 @@ numerical constants, or scientific formulas; see
 | `run_teaching_experiments.py` | Source-bound report through `src.experiment_suite` |
 | `validate_gnn_specifications.py` | Optional upstream parser and exact parameter/dimension bridge |
 | `verify_publication.py` | Standard-library release hashes, documentation coverage and local links |
-| `CONVENTIONS.md` | Rules every script here must follow |
+| [Script conventions](../docs/developer/script_conventions.md) | Rules every script here must follow |
 
 GNN parsing and publication verification are operational exceptions to the
 single-`src`-call pattern: they validate external syntax and publication files.

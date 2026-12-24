@@ -37,6 +37,11 @@ A dated archive identifies an exact source snapshot; `main` may contain later wo
   cap that raises `ValueError` before large allocations.
 - Correct the script and workflow guides to the project-owned manuscript
   hydrator and the pinned setup-uv version.
+- Make `minimize_free_energy` converge from boundary and near-boundary beliefs
+  via the Fisher-preconditioned (mirror-descent) softmax update, and point the
+  `scripts/AGENTS.md` file table at the maintained script conventions guide.
+- Bump the pinned uv runtime to 0.14.0 so the Python 3.15.2 CI entry has a
+  matching managed interpreter.
 
 ## Public distribution 0.6.1 — 2026-10-15
 

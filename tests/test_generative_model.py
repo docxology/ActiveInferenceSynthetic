@@ -11,6 +11,7 @@ import math
 
 import numpy as np
 import pytest
+from numpy.typing import NDArray
 
 from src.generative_model import (
     evidence,
@@ -151,6 +152,28 @@ def test_minimize_free_energy_accepts_custom_init() -> None:
     q0 = np.array([0.8, 0.2])
     result = minimize_free_energy(_LIKELIHOOD, _PRIOR, 0, q_init=q0, steps=5)
     assert np.allclose(result.beliefs[0], q0)
+
+
+@pytest.mark.parametrize(
+    "q0",
+    [
+        np.array([1.0, 0.0]),
+        np.array([0.0, 1.0]),
+        np.array([1e-12, 1.0 - 1e-12]),
+    ],
+)
+def test_minimize_free_energy_converges_from_boundary_init(
+    q0: NDArray[np.float64],
+) -> None:
+    # The mirror-descent step keeps boundary states movable, so a valid
+    # probability vector with zero or near-zero mass still reaches the posterior.
+    result = minimize_free_energy(_LIKELIHOOD, _PRIOR, 0, q_init=q0, steps=200)
+    assert np.allclose(result.beliefs[0], q0)
+    assert np.allclose(result.beliefs[-1], posterior(_LIKELIHOOD, _PRIOR, 0), atol=1e-6)
+    assert result.free_energy[-1] == pytest.approx(
+        surprise(_LIKELIHOOD, _PRIOR, 0), abs=1e-6
+    )
+    assert np.all(np.diff(result.free_energy) <= 1e-12)
 
 
 # --- input validation (no-mocks: real bad inputs, real exceptions) ---
