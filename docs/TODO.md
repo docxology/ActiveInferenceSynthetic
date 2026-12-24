@@ -43,7 +43,7 @@ must name its own model and acceptance tests.
   retain their existing mathematical hypotheses.
 
 - [x] **AIS-03 · P1 — Align Python support, lint target, and CI inventory with executable metadata.**
-  - **Evidence:** `pyproject.toml:25` and `uv.lock` require Python `>=3.11`; Ruff targets `py311` (`pyproject.toml:87`). The CI matrix runs Python 3.11, 3.14 and 3.15.2 with uv 0.13.5 and setup-uv v10.4.2, and the reader, workflow and testing guides describe the same versions.
+  - **Evidence:** `pyproject.toml:25` and `uv.lock` require Python `>=3.11`; Ruff targets `py311` (`pyproject.toml:87`). The CI matrix runs Python 3.11, 3.14 and 3.15.2 with uv 0.14.0 and setup-uv v10.4.2, and the reader, workflow and testing guides describe the same versions.
   - **Outcome:** The package floor is consistently documented as Python 3.11+, Ruff targets `py311`, and `tests/test_runtime_metadata.py` compares `requires-python`, Ruff's target, the parsed CI matrix/action versions and their documentation. The GitHub homepage remains an exact rebased copy of the root README.
   - **Probe:** Run `uv run pytest tests/test_runtime_metadata.py tests/test_publication.py -q && uv run ruff check src scripts tests`; metadata checks, README-drift/link checks and lint pass.
   - **Dependencies/constraints:** Do not lower `requires-python` or rewrite archived release history. Update only the current Unreleased notes and live guides.
