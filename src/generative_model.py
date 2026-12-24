@@ -35,12 +35,13 @@ to machine precision in the tests:
    minimization **is** Bayesian inference — the belief that minimizes F is the
    posterior, and the minimized value is the surprise it bounds.
 
-:func:`minimize_free_energy` makes the descent explicit: gradient descent on F
-over the belief simplex (softmax parameterization) drives an arbitrary starting
-belief *toward* the posterior while F falls monotonically toward the surprise —
-a small step and enough iterations close the gap (the default ``steps=200``
-lands within ~1e-5 of the posterior; ~500 steps reaches machine precision). That is
-"perception lowers free energy by updating beliefs," shown rather than told.
+:func:`minimize_free_energy` makes the descent explicit: natural-gradient
+descent on F over the belief simplex (softmax parameterization) drives an
+arbitrary starting belief *toward* the posterior while F falls monotonically
+toward the surprise — a small step and enough iterations close the gap (the
+default ``steps=200`` lands within ~1e-5 of the posterior; ~500 steps reaches
+machine precision). That is "perception lowers free energy by updating
+beliefs," shown rather than told.
 
 Everything is analytic and deterministic — no RNG, no fitting.
 """
@@ -68,7 +69,7 @@ __all__ = [
 
 @dataclass(frozen=True)
 class BeliefDescent:
-    """Belief trajectory and free-energy values from gradient descent on VFE."""
+    """Belief trajectory and free-energy values from descent on VFE."""
 
     beliefs: NDArray[np.float64]
     free_energy: NDArray[np.float64]
@@ -213,12 +214,18 @@ def minimize_free_energy(
 ) -> BeliefDescent:
     """Descend variational free energy to the posterior — perception as optimization.
 
-    Runs deterministic gradient descent on ``F`` over the belief simplex using a
-    softmax parameterization ``q = softmax(z)``. The gradient has the closed
-    form ``∂F/∂z_j = q_j (c_j − F)`` where ``c_x = ln q_x − ln p(s, x)`` is the
-    pointwise free-energy density and ``E_q[c] = F``. The unique fixed point is
-    the exact posterior, where every ``c_x`` equals the surprise and the
-    gradient vanishes.
+    Runs deterministic natural-gradient descent on ``F`` over the belief
+    simplex using a softmax parameterization ``q = softmax(z)``. The gradient
+    in logit coordinates is ``∂F/∂z_j = q_j (c_j − F)`` where
+    ``c_x = ln q_x − ln p(s, x)`` is the pointwise free-energy density and
+    ``E_q[c] = F``. Preconditioning by the softmax Fisher metric cancels the
+    ``q_j`` factor, leaving the mirror-descent update ``z ← z − η (c − F)``,
+    whose belief-space form is the replicator step ``q ← q exp(−η c)``
+    normalized. Unlike the plain Euclidean logit step, this update still moves
+    mass into a state whose starting belief is zero or near-zero, so every
+    admissible starting belief — interior or boundary — converges to the
+    posterior. The unique fixed point is the exact posterior, where every
+    ``c_x`` equals the surprise and the update vanishes.
 
     Because ``F`` is convex in ``q`` (a KL divergence is convex), a
     *sufficiently small* step size gives monotone descent that converges to the
@@ -238,15 +245,16 @@ def minimize_free_energy(
         learning_rate: Step size (``> 0``). Small values guarantee monotone
             descent; the default is safe for the models this overview uses.
         steps: Number of descent iterations (``>= 1``).
-        q_init: Optional starting belief (probability vector). Defaults to the
-            uniform belief — maximally uncommitted.
+        q_init: Optional starting belief (probability vector, interior or
+            boundary). Defaults to the uniform belief — maximally uncommitted.
 
     Returns:
         A :class:`BeliefDescent` with ``beliefs`` (``(steps+1, K)`` array of
         the belief at each iteration) and ``free_energy`` (``(steps+1,)`` array
-        of ``F`` at each iteration). ``beliefs[0]`` is ``q_init``;
-        ``beliefs[-1]`` is the final learned belief — the posterior as ``steps`` grows
-        (the default of 200 is within ~1e-5 of it; ~500 reaches machine precision).
+        of ``F`` at each iteration). ``beliefs[0]`` reproduces ``q_init`` (up
+        to floating-point rounding); ``beliefs[-1]`` is the final learned
+        belief — the posterior as ``steps`` grows (the default of 200 is within
+        ~1e-5 of it; ~500 reaches machine precision).
 
     Raises:
         ValueError: If ``learning_rate <= 0``, ``steps < 1``, or the observed
@@ -279,19 +287,14 @@ def minimize_free_energy(
     beliefs = np.empty((steps + 1, n_states), dtype=np.float64)
     free_energy = np.empty(steps + 1, dtype=np.float64)
 
-    def _softmax(logits: NDArray[np.float64]) -> NDArray[np.float64]:
-        shifted = logits - logits.max()
-        exps = np.exp(shifted)
-        return exps / exps.sum()
-
     for t in range(steps + 1):
-        q = _softmax(z)
+        log_q = z - np.logaddexp.reduce(z)
+        q = np.exp(log_q)
         beliefs[t] = q
-        density = np.log(q) - log_joint
+        density = log_q - log_joint
         f = float(np.sum(q * density))
         free_energy[t] = f
         if t < steps:
-            grad = q * (density - f)
-            z = z - learning_rate * grad
+            z = z - learning_rate * (density - f)
 
     return BeliefDescent(beliefs=beliefs, free_energy=free_energy)
