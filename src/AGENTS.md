@@ -31,7 +31,8 @@ Import these from their module, not from `src`:
 
 `policy_planning.py` extends the one-step `expected_free_energy.py` objective to
 short action *sequences*: terminal pragmatic value plus cumulative epistemic
-value, minimised over exhaustively enumerated branches — no sampling, no RNG.
+value, minimised over exhaustively enumerated branches with a configurable
+branch-evaluation cap — no sampling, no RNG.
 It backs §8 of the manuscript and `src/figures/policy_planning.py`.
 
 ## Additional teaching cores

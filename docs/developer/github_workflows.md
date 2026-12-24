@@ -7,10 +7,10 @@
 
 | Setting | Value |
 | --- | --- |
-| Python matrix | 3.14 and 3.15; the package supports Python 3.11+ |
+| Python matrix | 3.11, 3.14 and 3.15.2; the package supports Python 3.11+ |
 | uv | 0.13.5 |
 | checkout | actions/checkout v7.0.1, pinned to its full commit |
-| setup-uv | astral-sh/setup-uv v10.4.0, pinned to its full commit |
+| setup-uv | astral-sh/setup-uv v10.4.2, pinned to its full commit |
 | Permissions | Repository contents read only |
 
 Each job installs the locked dev extra, runs Ruff/mypy, checks tracked publication

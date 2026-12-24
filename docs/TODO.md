@@ -42,17 +42,17 @@ must name its own model and acceptance tests.
   `formal/lake-manifest.json` and `formal/lean-toolchain`. The chapter claims
   retain their existing mathematical hypotheses.
 
-- [ ] **AIS-03 · P1 — Align Python support, lint target, and CI inventory with executable metadata.**
-  - **Evidence:** `pyproject.toml:25` and `uv.lock:3` require Python `>=3.11`, and `src/value_of_information.py:73` uses Python 3.10's `zip(..., strict=True)`, but `README.md:46`, `.github/README.md:46`, `docs/quickstart.md:7`, and `docs/troubleshooting.md:5-6` still advertise 3.10. The actual CI matrix is 3.14/3.15 and setup-uv is v10.3.3 (`.github/workflows/checks.yml:19-20,27-33`), whereas `.github/workflows/README.md:7-10` and `docs/testing_philosophy.md:25-27` report 3.10/3.14 and v10.3.2. `pyproject.toml:86-88` also leaves Ruff at `target-version = "py310"` despite the 3.11 package floor; `CHANGELOG.md:13-16` repeats stale Unreleased runtime claims.
-  - **Outcome:** The package floor is consistently documented as Python 3.11+, Ruff targets `py311`, the workflow guide and testing guide name the real matrix/action versions, and a metadata test prevents reader/CI drift. The GitHub homepage remains an exact rebased copy of the root README.
-  - **Probe:** Run `uv run pytest tests/test_runtime_metadata.py tests/test_publication.py -q && uv run ruff check src scripts tests`; new assertions compare `requires-python`, Ruff's target, the parsed CI matrix/action version and their documentation, and all existing README-drift/link checks and lint pass.
-  - **Dependencies/constraints:** Do not lower `requires-python` to 3.10 or rewrite archived release history. Update only the current Unreleased notes and live guides. Coordinate with AIS-04 if the exact 3.15 CI pin lands afterward.
+- [x] **AIS-03 · P1 — Align Python support, lint target, and CI inventory with executable metadata.**
+  - **Evidence:** `pyproject.toml:25` and `uv.lock` require Python `>=3.11`; Ruff targets `py311` (`pyproject.toml:87`). The CI matrix runs Python 3.11, 3.14 and 3.15.2 with uv 0.13.5 and setup-uv v10.4.2, and the reader, workflow and testing guides describe the same versions.
+  - **Outcome:** The package floor is consistently documented as Python 3.11+, Ruff targets `py311`, and `tests/test_runtime_metadata.py` compares `requires-python`, Ruff's target, the parsed CI matrix/action versions and their documentation. The GitHub homepage remains an exact rebased copy of the root README.
+  - **Probe:** Run `uv run pytest tests/test_runtime_metadata.py tests/test_publication.py -q && uv run ruff check src scripts tests`; metadata checks, README-drift/link checks and lint pass.
+  - **Dependencies/constraints:** Do not lower `requires-python` or rewrite archived release history. Update only the current Unreleased notes and live guides.
 
-- [ ] **AIS-04 · P2 — Pin the default and latest CI interpreter to Python 3.15.2.**
-  - **Evidence:** `.python-version:1` currently selects floating `3.15`, and the latest CI entry is also `3.15` (`.github/workflows/checks.yml:19-20`), so otherwise identical locked runs can use different patch interpreters. The project already targets 3.15 and `uv.lock:3-6` has a distinct `>=3.15` resolution; no source/deployment constraint requiring an earlier 3.15 patch was found.
-  - **Outcome:** The checkout default and latest CI entry select exactly CPython `3.15.2`, while the 3.14 compatibility job and package's `>=3.11` supported range remain intact; current runtime documentation names the exact entry.
+- [x] **AIS-04 · P2 — Pin the default and latest CI interpreter to Python 3.15.2.**
+  - **Evidence:** `.python-version` and the latest CI matrix entry both select CPython `3.15.2` (`.github/workflows/checks.yml`), while the 3.14 compatibility job and the 3.11 supported floor remain in the matrix.
+  - **Outcome:** The checkout default and latest CI entry select exactly CPython `3.15.2`; current runtime documentation names the exact entry.
   - **Probe:** Run `uv sync --locked --extra dev --python 3.15.2 && uv run --frozen --no-sync python -c "import sys; assert sys.version_info[:3] == (3, 15, 2); print(sys.version)" && uv run --frozen --no-sync pytest tests/test_runtime_metadata.py -q`; synchronization preserves the lock, the interpreter assertion prints 3.15.2, and metadata checks pass.
-  - **Dependencies/constraints:** Land after AIS-03 to avoid conflicting documentation edits. This is an interpreter reproducibility pin, not a dependency upgrade: do not regenerate `uv.lock` or raise the package minimum solely for this change.
+  - **Dependencies/constraints:** This is an interpreter reproducibility pin, not a dependency upgrade: do not regenerate `uv.lock` or raise the package minimum solely for this change.
 
 - [x] **AIS-05 — Reject Boolean observation indices in the generative-model core.**
   - Built-in Boolean values previously selected observations 0 and 1. NumPy

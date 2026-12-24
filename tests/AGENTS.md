@@ -32,6 +32,7 @@ No mock frameworks. Every assertion uses real numerics or subprocess/tool execut
 | `test_figure_registry_export.py` | Complete renderer/YAML/PNG agreement |
 | `test_standalone_collection.py` | Collection without template infrastructure |
 | `test_publication.py` | Real corrupt assets, broken/untracked links, missing folder guides, checksum drift, and GitHub homepage README drift |
+| `test_runtime_metadata.py` | Python floor, Ruff target, CI matrix/action pins, and doc parity |
 
 New behavioral tests cover `synthetic_agent`, `hierarchical_model`,
 `planning_bridge`, and the exact canonical native Gaussian fixture. Formal tests

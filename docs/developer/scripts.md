@@ -14,7 +14,7 @@ live in `src/`.
 | `generate_policy_planning_figure.py` | `policy_planning.png` | `src.figures.policy_planning.render` | `uv run python scripts/generate_policy_planning_figure.py` |
 | `generate_markov_blanket_figure.py` | `markov_blanket.png` | `src.figures.blanket.render` | `uv run python scripts/generate_markov_blanket_figure.py` |
 | `generate_steady_state_figure.py` | `steady_state_current.png` | `src.figures.steady_state.render` | `uv run python scripts/generate_steady_state_figure.py` |
-| `z_generate_manuscript_variables.py` | `output/data/manuscript_variables.json` + hydrated `output/manuscript/`; prefers the template injector when importable | `src.manuscript_variables`; `infrastructure.rendering.manuscript_injection` when available | `uv run python scripts/z_generate_manuscript_variables.py` |
+| `z_generate_manuscript_variables.py` | `output/data/manuscript_variables.json` + hydrated `output/manuscript/`; uses the project-owned hydrator in both standalone and Template-registered checkouts | `src.manuscript_variables` | `uv run python scripts/z_generate_manuscript_variables.py` |
 | `00_preflight.py` | Manuscript preflight; needs the template checkout and exits `2` without it | `infrastructure.rendering.preflight.run_manuscript_preflight` | `uv run python scripts/00_preflight.py` |
 
 Additional entry points:

@@ -37,6 +37,19 @@ def test_enumerate_policies_rejects_invalid(n_actions, horizon):
         enumerate_policies(n_actions, horizon)
 
 
+def test_enumerate_policies_rejects_excessive_count():
+    with pytest.raises(ValueError, match="would materialize"):
+        enumerate_policies(2, 20)
+
+
+def test_enumerate_policies_cap_is_configurable():
+    policies = enumerate_policies(2, 3, max_policies=8)
+    assert len(policies) == 8
+    with pytest.raises(ValueError, match="would materialize"):
+        enumerate_policies(2, 3, max_policies=7)
+    assert len(enumerate_policies(2, 4, max_policies=None)) == 16
+
+
 # ---------------------------------------------------------------------------
 # evaluate_policy — analytic reference cross-checks
 # ---------------------------------------------------------------------------
@@ -200,6 +213,35 @@ def test_evaluation_dataclass_is_frozen():
     ev = evaluate_policy(ACTIONS, BELIEF, PLANNING_PREFERENCES, (0,))
     with pytest.raises(FrozenInstanceError):
         ev.efe = 1.0  # type: ignore[misc]
+
+
+# ---------------------------------------------------------------------------
+# horizon guard
+# ---------------------------------------------------------------------------
+
+
+def test_select_multistep_policy_rejects_excessive_horizon():
+    """Exponential branch growth is rejected before any policy allocation."""
+    with pytest.raises(ValueError, match="policy-outcome branches"):
+        select_multistep_policy(ACTIONS, BELIEF, PLANNING_PREFERENCES, 20)
+
+
+def test_select_multistep_policy_cap_is_configurable():
+    with pytest.raises(ValueError, match="policy-outcome branches"):
+        select_multistep_policy(
+            ACTIONS, BELIEF, PLANNING_PREFERENCES, 2, max_branch_evaluations=15
+        )
+    selection = select_multistep_policy(
+        ACTIONS, BELIEF, PLANNING_PREFERENCES, 2, max_branch_evaluations=16
+    )
+    assert len(selection.policies) == 4
+
+
+def test_select_multistep_policy_guard_can_be_disabled():
+    selection = select_multistep_policy(
+        ACTIONS, BELIEF, PLANNING_PREFERENCES, 1, max_branch_evaluations=None
+    )
+    assert len(selection.policies) == 2
 
 
 # ---------------------------------------------------------------------------

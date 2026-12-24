@@ -23,7 +23,7 @@ results and should not be hard-coded in this guide.
 ## Hosted and native checks
 
 The [Python workflow](developer/github_workflows.md) configures locked jobs
-on Python 3.14 and 3.15. These jobs cover the configured coverage floor,
+on Python 3.11, 3.14 and 3.15.2. These jobs cover the configured coverage floor,
 publication file and link controls, lint and type checks, package construction
 and isolated wheel behavior.
 It does not install Lean or render paper/video outputs.

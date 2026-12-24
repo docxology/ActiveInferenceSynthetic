@@ -29,10 +29,9 @@ uv run pytest tests/ --cov=src --cov-fail-under=90   # from the project root
 - **Typed results.** Multi-field returns are frozen dataclasses
   (`BeliefDescent`, `PolicySelection`, `MultiStepSelection`, `PolicyEvaluation`).
 - **No infrastructure coupling.** `src/` never imports the template
-  `infrastructure` package. Only two scripts touch it:
-  `scripts/00_preflight.py` (required) and
-  `scripts/z_generate_manuscript_variables.py` (optional, with a standalone
-  fallback).
+  `infrastructure` package. Only one script touches it:
+  `scripts/00_preflight.py` (required). Manuscript hydration is project-owned
+  (`src.manuscript_variables.hydrate_manuscript`) and both checkout modes use it.
 
 ## Modules
 
