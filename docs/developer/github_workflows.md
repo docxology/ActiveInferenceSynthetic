@@ -11,16 +11,21 @@
 | uv | 0.14.0 |
 | checkout | actions/checkout v7.0.1, pinned to its full commit |
 | setup-uv | astral-sh/setup-uv v10.4.2, pinned to its full commit |
+| cache | actions/cache v6.1.0, pinned to its full commit |
 | Permissions | Repository contents read only |
 
-Each job installs the locked dev extra, runs Ruff/mypy, checks tracked publication
-assets and folder/link consistency, runs pytest with the 90% source coverage floor,
-builds the package, and exercises the installed wheel in an isolated environment.
+The Python job installs the locked dev extra, runs Ruff/mypy, checks tracked
+publication assets and folder/link consistency, runs pytest with the 90% source
+coverage floor, builds the package, and exercises the installed wheel in an
+isolated environment.
 
-The workflow does not install Lean or the publication template. Native proof
-tests report skips if Lake is absent; source-level formal contracts still run.
-A green Python badge does not certify a native Lean build, rendered paper,
-encoded video, hosted release or physical interpretation.
+The `lean` job installs the pinned Lean 4 toolchain through the SHA-pinned elan
+bootstrap, caches elan/Lake, fetches the Mathlib cache, runs `lake build`, runs
+the axiom audit, and exercises both positive and false-proposition controls via
+`tests/test_formal_lean.py`. Native proof tests still report explicit skips when
+run locally without Lake; source-level formal contracts always run. A green
+Python badge alone does not certify rendered paper, encoded video, hosted release
+or physical interpretation.
 
 Reproduce the Python checks with [CONTRIBUTING.md](../CONTRIBUTING.md).
 For full proofs, use [formal setup](formal.md). Keep the action

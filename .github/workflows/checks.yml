@@ -47,3 +47,50 @@ jobs:
       - name: Exercise the installed wheel
         run: |
           uv run --isolated --no-project --with build/distributions/*.whl python -c "from active_inference_synthetic.synthetic_agent import synthetic_agent_demo; assert synthetic_agent_demo(observation=1).commitment.choice == 1; print('Installed wheel behavior verified')"
+
+  lean:
+    name: Lean formal verification
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up uv and Python
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.14.0"
+          python-version: "3.12"
+          enable-cache: true
+      - name: Install locked development dependencies
+        run: uv sync --locked --extra dev
+      - name: Cache elan toolchain
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # actions/cache@v6.1.0
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain') }}
+      - name: Cache Lake packages and build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # actions/cache@v6.1.0
+        with:
+          path: formal/.lake
+          key: lake-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.lean', 'formal/lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            lake-${{ runner.os }}-${{ hashFiles('formal/lean-toolchain', 'formal/lakefile.lean', 'formal/lake-manifest.json') }}-
+      - name: Install pinned elan
+        run: |
+          # Pinned elan-init (leanprover/elan@0e36a07b, 2026-08-26).
+          curl https://raw.githubusercontent.com/leanprover/elan/0e36a07b9bbcc5381fa6250df109f9a4f94d7bac/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install pinned Lean toolchain
+        run: elan toolchain install "$(tr -d '[:space:]' < formal/lean-toolchain)"
+      - name: Fetch pinned Mathlib cache
+        working-directory: formal
+        run: lake exe cache get
+      - name: Build formal library and audit axioms
+        working-directory: formal
+        run: |
+          lake build
+          lake env lean ActiveInferenceFormal/Audit.lean
+      - name: Run Lean positive and false-proposition controls
+        run: uv run --frozen --no-sync pytest tests/test_formal_lean.py -ra
