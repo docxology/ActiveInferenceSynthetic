@@ -1,4 +1,4 @@
-# Documentation index — compliance-ActiveInferenceSynthetic
+# Documentation index — ActiveInferenceSynthetic
 
 | Document | Purpose |
 | --- | --- |

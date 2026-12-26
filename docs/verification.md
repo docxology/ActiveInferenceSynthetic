@@ -1,4 +1,4 @@
-# Verification — compliance-ActiveInferenceSynthetic
+# Verification — ActiveInferenceSynthetic
 
 Run these checks from a clean checkout:
 

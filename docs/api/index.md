@@ -1,4 +1,4 @@
-# API index — compliance-ActiveInferenceSynthetic
+# API index — ActiveInferenceSynthetic
 
 Generated-by-hand starting point; refine with the repository's real public API.
 
