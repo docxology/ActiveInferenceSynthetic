@@ -154,7 +154,7 @@ Run the checker against one repository or a directory of checkouts:
 ```bash
 python scripts/check_compliance.py --root /path/to/repo
 python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet /Volumes/GitVault/Username/docxology/Public
+python scripts/check_compliance.py --fleet /path/to/docxology/Public
 ```
 
 Discovery issues across the fleet use five severity labels in the title prefix:
