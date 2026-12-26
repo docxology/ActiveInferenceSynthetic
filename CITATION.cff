@@ -19,7 +19,7 @@ license: CC-BY-4.0
 message: If you use this work, please cite it using the metadata from this file.
 title: Active Inference -- A Synthetic Overview
 type: software
-version: 0.5.0
+version: "0.5.0"
 repository-code: https://github.com/docxology/ActiveInferenceSynthetic
 preferred-citation:
   type: article
