@@ -1,4 +1,4 @@
-# Contributing to compliance-ActiveInferenceSynthetic
+# Contributing to ActiveInferenceSynthetic
 
 1. Read [AGENTS.md](AGENTS.md) and [docs/repository-standard.md](docs/repository-standard.md).
 2. Create a focused branch from `main`.

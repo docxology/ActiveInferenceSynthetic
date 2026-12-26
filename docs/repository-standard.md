@@ -131,8 +131,8 @@ Additional rules:
   and version; DOIs MUST NOT be invented.
 - `AGENTS.md` MUST prohibit secrets in tracked files, force-pushes, moving
   tags, bypassing failing gates, and hand-editing generated artifacts.
-- Repositories MUST NOT retain machine-local absolute paths (`/Users/<name>/`,
-  `/home/<name>/`) in tracked public outputs.
+- Repositories MUST NOT retain machine-local absolute paths (for example,
+  user home-directory paths) in tracked public outputs.
 
 ## 9. Relationship to `docxology/template`
 
@@ -154,7 +154,7 @@ Run the checker against one repository or a directory of checkouts:
 ```bash
 python scripts/check_compliance.py --root /path/to/repo
 python scripts/check_compliance.py --root /path/to/repo --json
-python scripts/check_compliance.py --fleet /Volumes/GitVault/Username/docxology/Public
+python scripts/check_compliance.py --fleet /path/to/docxology/Public
 ```
 
 Discovery issues across the fleet use five severity labels in the title prefix:
