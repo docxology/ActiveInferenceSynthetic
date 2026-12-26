@@ -17,6 +17,7 @@ import sys
 from pathlib import Path
 
 PLACEHOLDER = re.compile(r"\{\{[^{}]+\}\}|<<[A-Z][A-Z0-9_]+>>")
+GENERATED_FIGURE_LINK = re.compile(r"\]\(\.\./\.\./output/figures/([^)\s#]+)")
 TOP_KEY = re.compile(r"^([A-Za-z_][A-Za-z0-9_-]*)\s*:(.*)$")
 
 
@@ -158,6 +159,11 @@ def load_config(path: Path) -> dict[str, object]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument(
+        "--require-figures",
+        action="store_true",
+        help="fail unless generated output/figures links are present (run scripts/generate_all_figures.py first)",
+    )
     args = parser.parse_args(argv)
     root = args.root.resolve()
     base = root / "docs" / "manuscript"
@@ -222,6 +228,30 @@ def main(argv: list[str] | None = None) -> int:
     check("manuscript.files.inside", not escaping, ", ".join(escaping) or "all sections stay inside docs/manuscript/")
     check("manuscript.files.exist", not missing, ", ".join(missing) or "all listed sections exist and are non-empty")
     check("manuscript.placeholders", not placeholders, ", ".join(placeholders) or "no unresolved placeholders")
+
+    missing_figures: list[str] = []
+    figure_links = 0
+    for name in names:
+        candidate = base / name
+        if not candidate.is_file():
+            continue
+        text = candidate.read_text(encoding="utf-8", errors="replace")
+        for relative in GENERATED_FIGURE_LINK.findall(text):
+            figure_links += 1
+            target = root / "output" / "figures" / relative
+            if not target.is_file() or target.stat().st_size == 0:
+                missing_figures.append(f"output/figures/{relative} (linked from docs/manuscript/{name})")
+    if missing_figures:
+        message = (
+            "; ".join(dict.fromkeys(missing_figures))
+            + ". Run `uv run python scripts/generate_all_figures.py` before validating or rendering."
+        )
+        if args.require_figures:
+            check("manuscript.figures.ready", False, message)
+        else:
+            print(f"[INFO] manuscript.figures.ready: {message} (source-only check; pass --require-figures to enforce)")
+    else:
+        check("manuscript.figures.ready", True, f"{figure_links} generated figure link(s) resolved")
 
     bib_path = base / "references.bib"
     if not bib_path.is_file() or bib_path.stat().st_size == 0:

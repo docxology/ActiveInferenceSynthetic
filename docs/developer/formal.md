@@ -87,6 +87,13 @@ this adapter.
 
 ## Verification
 
+`.github/workflows/checks.yml` runs the `lean` CI job on every push and pull
+request: it installs the pinned `leanprover/lean4:v4.35.0` toolchain through the
+SHA-pinned elan bootstrap, fetches the Mathlib cache, runs `lake build` and the
+axiom audit, then exercises both positive and false-proposition controls through
+`tests/test_formal_lean.py`. Missing tools are never reported as a proof pass
+locally; the test skip reason names `Lean/lake not installed`.
+
 From the project root, `uv run pytest tests/test_formal_lean.py` checks immutable
 dependency metadata, source contracts, the real build, complete axiom output,
 and real false propositions that Lean must reject. The current audit has 34
