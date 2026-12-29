@@ -6,6 +6,8 @@ A dated archive identifies an exact source snapshot; `main` may contain later wo
 
 ## Unreleased
 
+- Pin manuscript validation to actions/checkout v7.0.1 and
+  actions/setup-python v7.1.0 using their full commit hashes.
 - Clarify the perception and action objectives. Show how predictive entropy
   and expected free energy rank the same cue and bet differently.
 - Reject Boolean observation indices in the discrete generative model.

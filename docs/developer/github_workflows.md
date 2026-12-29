@@ -30,3 +30,11 @@ or physical interpretation.
 Reproduce the Python checks with [CONTRIBUTING.md](../CONTRIBUTING.md).
 For full proofs, use [formal setup](formal.md). Keep the action
 versions and this inventory aligned. Edit requirements: [AGENTS.md](../../.github/workflows/AGENTS.md).
+
+## Manuscript validation
+
+[Manuscript validation](../../.github/workflows/manuscript-validation.yml)
+runs `python scripts/check_manuscript.py` on Python 3.12 for pushes to
+`main`, pull requests and manual runs. The job has read-only access to
+repository contents and a ten-minute timeout. It pins actions/checkout v7.0.1
+and actions/setup-python v7.1.0 to their full commit hashes.
