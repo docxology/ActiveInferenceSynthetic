@@ -7,7 +7,6 @@ authors:
   family-names: Mikhailova
   given-names: Alexandra
 cff-version: 1.2.0
-date-released: '2026-10-15'
 keywords:
 - active inference
 - free energy principle
@@ -16,10 +15,10 @@ keywords:
 - variational inference
 - self-organization
 license: CC-BY-4.0
-message: If you use this work, please cite it using the metadata from this file.
+message: Cite the source commit for development work. Use the preferred citation for the published teaching paper.
 title: Active Inference -- A Synthetic Overview
 type: software
-version: "0.5.0"
+version: "2026.12.30"
 repository-code: https://github.com/docxology/ActiveInferenceSynthetic
 preferred-citation:
   type: article

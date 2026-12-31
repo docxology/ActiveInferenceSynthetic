@@ -2,11 +2,13 @@
 # Manuscript metadata and render options for the pinned Template.
 # See AGENTS.md for the PDF and publication metadata readers.
 
+manuscript_dir: docs/manuscript
+
 paper:
   title: "Active Inference -- A Synthetic Overview"
   subtitle: "An executable introduction to Active Inference and synthetic intelligences across equilibrium and non-equilibrium settings"
-  version: "0.5.0"
-  date: "2026-10-12"
+  version: "2026.12.30"
+  date: "2026-12-30"
   cover:
     image: "output/figures/graphical_abstract.png"
     alt: "The same Gaussian density supports equilibrium with zero current or a non-equilibrium stationary circulation. A separate perception-action model connects inference and policy selection. GNN specifies, Synthetic computes, and FEP_Formal proves statements under explicit hypotheses."
@@ -24,9 +26,11 @@ authors:
 
 publication:
   github_repository: "docxology/ActiveInferenceSynthetic"
-  doi_status: "Revised manuscript; archived edition: 10.5281/zenodo.23321281"
+  release_status: unreleased
+  intended_version: "2026.12.30"
+  doi_status: "Development manuscript. Original archive: 10.5281/zenodo.23321281"
   concept_doi: "10.5281/zenodo.23321280"
-  zenodo_record: "https://zenodo.org/records/23321281"
+  original_archive_url: "https://zenodo.org/records/23321281"
 
 keywords:
   - "active inference"

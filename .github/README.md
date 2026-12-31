@@ -140,8 +140,9 @@ For the archived paper and public distribution:
 }
 ```
 
-Scientific package/manuscript version is **0.5.0**; archived distribution is
-**0.6.1**, reusing lecture **edition_v15** from teaching release **0.6.0**.
+Development uses **2026.12.30**. Archived distribution **0.6.1** preserves
+scientific package and manuscript **0.5.0** and lecture **edition_v15**
+from teaching release **0.6.0**.
 The [publication guide](../docs/publication.md) explains which identity to cite.
 
 The project declares **CC-BY-4.0** in its archival/citation metadata.

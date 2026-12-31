@@ -18,5 +18,5 @@ and [Zenodo](https://zenodo.org/records/23396307). The root
 [publication manifest](../../publication.json) binds the current distribution.
 
 Use the [lecture guide](../lecture.md) for the frozen replay ZIP,
-runtime requirements and measured-audio workflow. Scientific package/manuscript
-version remains 0.5.0. [AGENTS.md](../../media/synthetic/AGENTS.md) defines media edition boundaries.
+runtime requirements and measured-audio workflow. The archived scientific package and
+manuscript are version 0.5.0. [AGENTS.md](../../media/synthetic/AGENTS.md) defines media edition boundaries.
