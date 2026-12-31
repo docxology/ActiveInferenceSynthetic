@@ -29,7 +29,7 @@ Requirement words: **MUST** = required (checker failure if absent),
 | `README.md` | MUST | Front door; MUST mention docs (`docs/`), tests, license, and citation |
 | `LICENSE` | MUST | OSI-approved license (Apache-2.0 for docxology) |
 | `CITATION.cff` | MUST | CFF 1.2.0 with `title`, `authors`, `license`, `repository-code`, `version` |
-| `CHANGELOG.md` | MUST | Keep a Changelog format; newest released heading matches the package version; keeps `Unreleased` (SHOULD) |
+| `CHANGELOG.md` | MUST | Keep a Changelog format; first numbered heading matches the package version; keeps `Unreleased` (SHOULD) |
 | `AGENTS.md` | MUST | Working rules for human and AI contributors |
 | `CONTRIBUTING.md` | MUST | Development setup, contribution workflow, checks, release steps |
 | `pyproject.toml` | MUST | PEP 621 metadata declaring `[project].version` and dependencies (other stacks: equivalent manifest plus documented mapping) |
@@ -107,6 +107,11 @@ Additional rules:
 
 ## 7. Versioning and releases
 
+For this project the first numbered heading can describe a
+[planned source version](guides/versioning-and-releases.md).
+It then matches the package and top-level citation metadata. Preserve the
+earlier dated entries and the preferred citation for the archived paper.
+
 - The project MUST declare a version in `pyproject.toml` matching either
   Semantic Versioning (`MAJOR.MINOR.PATCH`, optional pre-release/build suffix)
   or calendar versioning (`YYYY.MM.DD` with optional `.N`).
@@ -114,7 +119,7 @@ Additional rules:
   1. `pyproject.toml` → `[project].version`
   2. package `__version__` (`src/<package>/__init__.py`)
   3. `CITATION.cff` → `version`
-  4. newest released `CHANGELOG.md` heading
+  4. first numbered `CHANGELOG.md` heading (planned or released)
 - `CHANGELOG.md` MUST follow Keep a Changelog and SHOULD keep an `Unreleased`
   section.
 - Releases SHOULD add `docs/releases/v<version>.md` and record validation

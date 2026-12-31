@@ -2,11 +2,16 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
+import tomllib
+from datetime import date
 from pathlib import Path
 
 import pytest
+import yaml
 
 from scripts.verify_publication import verify
+from src import __version__, figures
 
 
 def fixture_tree(root: Path) -> list[str]:
@@ -87,3 +92,58 @@ def test_github_homepage_must_match_root_readme(tmp_path: Path) -> None:
     mirror.write_text("# Automation only\n")
     with pytest.raises(ValueError, match="GitHub homepage README differs"):
         verify(tmp_path, paths)
+
+
+def test_development_and_publication_versions() -> None:
+    root = Path(__file__).resolve().parents[1]
+
+    def text(name: str) -> str:
+        return (root / name).read_text(encoding="utf-8")
+
+    version = tomllib.loads(text("pyproject.toml"))["project"]["version"]
+    assert re.fullmatch(r"[0-9]{4}\.[0-9]{2}\.[0-9]{2}(?:\.[1-9][0-9]*)?", version)
+    date.fromisoformat(version[:10].replace(".", "-"))
+    assert __version__ == figures.__version__ == version
+    locked = tomllib.loads(text("uv.lock"))["package"]
+    package = [p for p in locked if p["name"] == "active-inference-synthetic"]
+    assert len(package) == 1 and package[0]["source"] == {"editable": "."}
+    assert package[0]["version"] == ".".join(str(int(p)) for p in version.split("."))
+
+    citation = yaml.safe_load(text("CITATION.cff"))
+    deposit = json.loads(text(".zenodo.json"))
+    paper = yaml.safe_load(text("docs/manuscript/config.yaml"))
+    assert paper["paper"]["version"] == citation["version"] == version
+    assert json.loads(text("codemeta.json"))["version"] == deposit["version"] == version
+    headings = [
+        line
+        for line in text("CHANGELOG.md").splitlines()
+        if re.match(r"^## \[[0-9]", line)
+    ]
+    current = [line for line in headings if line.startswith(f"## [{version}]")]
+    assert len(current) == 1 and current == headings[:1]
+    publication = paper["publication"]
+    if publication["release_status"] == "unreleased":
+        assert publication["intended_version"] == version
+        assert current == [f"## [{version}] (planned)"]
+        assert "date-released" not in citation and "publication_date" not in deposit
+        for record in (publication, citation, deposit):
+            assert not record.get("doi")
+    else:
+        assert publication["release_status"] == "published"
+        released = date.fromisoformat(str(citation["date-released"])).isoformat()
+        assert current == [f"## [{version}] - {released}"]
+
+
+def test_archive_citation_matches_frozen_distribution() -> None:
+    root = Path(__file__).resolve().parents[1]
+    archive = json.loads((root / "publication.json").read_text(encoding="utf-8"))
+    citation = yaml.safe_load((root / "CITATION.cff").read_text(encoding="utf-8"))
+    preferred = citation["preferred-citation"]
+    assert preferred["version"] == archive["distribution_version"] == "0.6.1"
+    assert preferred["doi"] == archive["zenodo_doi"] == "10.5281/zenodo.23396307"
+    assert preferred["url"] == archive["zenodo_record"]
+    assert archive["concept_doi"] == "10.5281/zenodo.23321280"
+    assert archive["scientific_package_version"] == archive["manuscript_version"] == "0.5.0"
+    assert archive["release_tag"] == "synthetic-public-v0.6.1"
+    assert archive["original_teaching_release"] == "synthetic-teaching-v0.6.0"
+    assert archive["lecture_edition"] == "edition_v15"

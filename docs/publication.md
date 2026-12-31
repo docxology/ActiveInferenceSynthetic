@@ -15,17 +15,22 @@ The [original paper archive](https://zenodo.org/records/23321281) remains availa
 | Identity | Meaning |
 | --- | --- |
 | Public distribution `0.6.1` | Root deliverables, corrected documentation and a complete source snapshot |
-| Scientific package/manuscript `0.5.0` | Version in `pyproject.toml` and manuscript render metadata |
+| Scientific package/manuscript `0.5.0` | Package and manuscript in the published source archive |
 | Teaching release `0.6.0`, lecture `edition_v15` | Frozen PDF, video, slides, captions and replay inputs reused byte-for-byte |
 
 This distribution adds no scientific result and changes no numerical model or
 Lean proposition. The development extra now locks its verification tools for
 standalone use. The revised PDF and video are the verified teaching-edition
 bytes, copied to the repository root. Their embedded earlier links remain
-part of that edition. The scientific manuscript config continues to describe
-that PDF; citation metadata points readers to the current distribution.
+part of that edition. The preferred citation points to that distribution.
 
 ## Development after the archive
+
+The [development version](guides/versioning-and-releases.md) applies to
+new code and manuscript renders. The root PDF and lecture remain on their
+original versions. The top-level citation and Zenodo metadata describe
+development, while `preferred-citation` and `publication.json` identify the
+archived paper and distribution.
 
 The 0.6.1 GitHub/Zenodo source archive binds commit
 `65b57d8a579834003f02ada0ff13f902e6cc6aa4`.

@@ -75,6 +75,8 @@ from .trajectories import (
     net_rotation,
 )
 
+__version__ = "2026.12.30"
+
 __all__ = [
     "DecisionValue",
     "value_of_information",

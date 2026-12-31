@@ -46,12 +46,16 @@ manuscript:
   render_manifest: output/manuscript/render_manifest.json
 
 versioning:
-  scheme: semver-or-calver
+  scheme: calver
   sources:
     - pyproject.toml
     - CITATION.cff
     - CHANGELOG.md
-    - src/<package>/__init__.py
+    - src/__init__.py
+    - src/figures/__init__.py
+    - codemeta.json
+    - .zenodo.json
+    - docs/manuscript/config.yaml
 
 api_docs:
   directory: docs/api

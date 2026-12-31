@@ -65,6 +65,8 @@ The tracked Python workflow defines numerical, source-contract, publication, lin
 type and packaging checks. Native Lean checks and rendered-media verification
 remain separate; preserve explicit skip reporting.
 
-Scientific package/manuscript version is `0.5.0`. Public distribution version
-`0.6.1` refreshes documentation and packages the revised paper and existing
-`edition_v15` lecture; it introduces no new scientific result.
+Use the [development version policy](docs/guides/versioning-and-releases.md)
+for new source revisions. Distribution `0.6.1` preserves scientific package and
+manuscript `0.5.0` and lecture `edition_v15`. Keep its tags, DOIs and receipts intact.
+Never commit secrets, force-push, move tags, bypass failing checks or hand-edit
+published or generated artifacts. Regenerate outputs from their sources.

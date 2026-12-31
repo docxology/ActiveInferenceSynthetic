@@ -1,10 +1,13 @@
 # Change history
 
 Repository/tooling changes and archival distributions have separate identities.
-The numerical package and manuscript metadata remain version 0.5.0.
+The published distribution records the scientific package and manuscript at 0.5.0.
 A dated archive identifies an exact source snapshot; `main` may contain later work.
 
 ## Unreleased
+
+- Use calendar versions for development, starting with 2026.12.30.
+  Check the published paper citation against the frozen distribution manifest.
 
 - Pin manuscript validation to actions/checkout v7.0.1 and
   actions/setup-python v7.1.0 using their full commit hashes.

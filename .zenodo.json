@@ -10,7 +10,7 @@
       "name": "Mikhailova, Alexandra"
     }
   ],
-  "description": "Public distribution 0.6.1 of Active Inference -- A Synthetic Overview: revised paper, twenty-minute Daniel lecture, linked slides, captions, complete repository source, frozen lecture replay inputs, and updated documentation. Scientific package/manuscript version remains 0.5.0; the byte-preserved lecture is edition_v15 from teaching release 0.6.0. Formal results retain their explicit carrier and hypothesis boundaries.",
+  "description": "Development source for Active Inference -- A Synthetic Overview. Public distribution 0.6.1 archives scientific package and manuscript 0.5.0 and the edition_v15 lecture from teaching release 0.6.0. Its archived deliverables and verification receipts remain unchanged.",
   "keywords": [
     "active inference",
     "free energy principle",
@@ -50,5 +50,5 @@
   ],
   "title": "Active Inference -- A Synthetic Overview",
   "upload_type": "software",
-  "version": "0.6.1"
+  "version": "2026.12.30"
 }
